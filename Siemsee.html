@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutalu - สุ่มเซียมซี</title>
+
+    <!-- FontAwesome Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS Output -->
+    <link rel="stylesheet" href="./src/output.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* อนิเมชันเขย่ากระบอก */
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: rotate(0deg) translateY(0);
+                /*ปรับแต่งความแรงและระยะในการเขย่าได้ที่ตรงนี้*/
+            }
+
+            20% {
+                transform: rotate(-8deg) translateY(-5px);
+            }
+
+            40% {
+                transform: rotate(8deg) translateY(5px);
+            }
+
+            60% {
+                transform: rotate(-6deg) translateY(-3px);
+            }
+
+            80% {
+                transform: rotate(6deg) translateY(3px);
+            }
+        }
+
+        /* อนิเมชันไม้เซียมซีพุ่งขึ้นจากด้านหลังกระบอก */
+        @keyframes stickShoot {
+
+            /* ซ่อนไม้ไว้ข้างล่างกระบอก */
+            0% {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+
+            /* เริ่มมองเห็นไม้ */
+            30% {
+                opacity: 1;
+            }
+
+            /* ไม้พุ่งลอยขึ้นเหนือปากกระบอก */
+            100% {
+                transform: translateY(-120px);
+                opacity: 1;
+            }
+
+        }
+
+        /* แสดงการเขย่า*/
+        .animate-shake {
+            animation: shake 0.25s infinite linear;
+        }
+
+        /* แสดงไม้เซียมซีพุ่งขึ้นจากด้านหลังกระบอก*/
+        .animate-stick {
+            animation: stickShoot 0.8s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+
+</head>
+
+<body class="min-h-screen flex flex-col bg-[#0F0E17] text-white">
+
+    <div id="header-container"></div>
+
+    <main class="flex-grow ">
+        <div
+            class="text w-[94%] sm:w-[92%] md:w-[90%] max-w-[1000px] mx-auto my-7 p-4 sm:p-6 md:p-8 glass-panel rounded-2xl shadow-lg text-left text-white text-sm sm:text-base md:text-[17px] leading-relaxed">
+            <p><strong class="text-[#c58cfa]">เซียมซี</strong>
+                เชื่อว่ามีต้นกำเนิดมาจากประเทศจีน ในสมัยราชวงศ์ชาง
+                โดยเป็นการทำนายดวงชะตาโดยการเขียนตัวเลขไว้บนไม้ไผ่ที่เหลาเป็นซีก
+
+                เซียมซีเข้ามาในเมืองไทยพร้อมกับคนจีนที่เข้ามาค้าขายตั้งแต่สมัยสุโขทัย โดยเริ่มต้นในวัดจีนหรือศาลเจ้า
+                โดยหากยึดจากศาลเจ้า ลิ้มโกเหนี่ยว (หลินกู๊เหนียง) ในจังหวัดปัตตานี ซึ่งสร้างขึ้นใน พ.ศ.2116
+                การเสี่ยงเซียมซี ในบ้านเราต้องมีมาไม่ต่ำกว่า 400 ปี
+
+                คำทำทายของเซียมซีจะแบ่งเป็น 4 ประเภทคือ ดีเลิศ ดี ปานกลาง และไม่ดี โดยนิยมเขียนเป็นคำกลอน
+                สอดแทรกคำสอนทางศาสนา ขอให้ท่านตั้งสมาธิให้ดี เซียมซีจะช่วยบอกอนาคตของท่าน</p>
+        </div>
+
+        <div
+            class="tarot-heading-text my-7 flex flex-col justify-center items-center text-center px-4 animate-[float_3s_ease-in-out_infinite] mb-20">
+            <h1 class="text-white text-2xl sm:text-3xl md:text-[2.2rem] font-bold mt-4 mb-1.5">สุ่ม<strong
+                    class="tarot-highlight tarot-highlight-gradient font-extrabold">เซียมซี</strong>ออนไลน์</h1>
+            <p class="text-[#9e9e9e] mt-0 text-sm sm:text-base">ขอให้ท่านตั้งสมาธิให้ดี เซียมซีจะช่วยบอกอนาคตของท่าน</p>
+        </div>
+
+
+        <div class="relative flex flex-col items-center">
+
+
+            <div id="siamsiStick" class="absolute top-12 opacity-0 z-0 transition-all pointer-events-none">
+                <img src="./SiemseeImg/mai.png" alt="Siamsee Stick" class="h-48 w-auto">
+            </div>
+
+
+            <div id="cylinder"
+                class="relative z-10 cursor-pointer transition-transform duration-200 hover:scale-105 mt-30 mb-15">
+                <img src="./SiemseeImg/kabok.png" alt="Siamsee Cylinder"
+                    class="h-80 w-auto drop-shadow-2xl rounded-3xl">
+            </div>
+
+
+            <button id="shakeBtn" onclick="startShake()"
+                class="mt-8 mb-5 px-8 py-3 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold rounded-full shadow-lg transition transform active:scale-95 cursor-pointer">
+                เขย่าเซียมซี
+            </button>
+        </div>
+
+
+        <div id="resultModal"
+            class="fixed inset-0 bg-black/75 backdrop-blur-md flex items-center justify-center z-50 hidden opacity-0 transition-opacity duration-300 p-4">
+
+
+            <div id="modalContent"
+                class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-6 max-w-md w-full h-auto shadow-2xl transform scale-95 transition-transform duration-300 relative">
+
+
+                <div class="text-center pb-3 border-b border-amber-200/80">
+                    <span
+                        class="text-xs font-bold tracking-widest text-amber-800 uppercase bg-amber-100 px-3 py-1 rounded-full">
+                        ใบทำนายเซียมซี
+                    </span>
+                    <div id="resultNumber" class="text-3xl md:text-4xl font-black text-red-600 mt-2 drop-shadow-sm">
+                        หมายเลข --
+                    </div>
+                </div>
+
+                <div class="my-4 text-left">
+                    <p id="resultText"
+                        class="text-gray-800 text-sm md:text-base leading-relaxed whitespace-pre-line font-normal">
+                    </p>
+                </div>
+
+                <div class="pt-2 border-t border-amber-200/80">
+                    <button onclick="closeModal()"
+                        class="w-full py-2.5 bg-amber-600 hover:bg-amber-800 text-white font-bold text-sm md:text-base rounded-2xl shadow-md hover:shadow-lg active:scale-[0.98] transition-all duration-200">
+                        เสี่ยงทายอีกครั้ง
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="footer-container"></div>]
+
+    <script>
+        // โหลด Header
+        fetch('./head-foot/header.html')
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById('header-container').innerHTML = data;
+            });
+        // โหลด Footer
+        fetch('./head-foot/footer.html')
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById('footer-container').innerHTML = data;
+            });
+
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = menuToggle.querySelector('i');
+                if (navMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        }
+
+        let isShaking = false; // ป้องกันการเขย่าซ้ำซ้อน
+        let fortuneList = []; // Array สำหรับเก็บคำทำนายจาก JSON
+
+        // 1. โหลดไฟล์ JSON เมื่อเปิดหน้าเว็บ
+        window.addEventListener('DOMContentLoaded', () => {
+            fetch('./js/fortunes.json')
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.json();
+                })
+                .then(data => {
+                    fortuneList = data; // เก็บรายการคำทำนายเซียมซีทั้งหมดลงในอาร์เรย์ fortuneList
+                })
+                .catch(error => console.error('Error loading JSON:', error));
+        });
+
+        //ฟังก์ชันเขย่า
+        function startShake() {
+            if (isShaking) return; // ป้องกันการกดซ้ำขณะกำลังเขย่า
+
+
+            // เช็คว่าโหลดข้อมูลจาก JSON เสร็จเรียบร้อยแล้วหรือยัง
+            if (fortuneList.length === 0) {
+                alert('กำลังโหลดข้อมูลคำทำนาย กรุณาลองใหม่อีกครั้ง');
+                return;
+            }
+
+            isShaking = true;
+
+            const cylinder = document.getElementById('cylinder');
+            const stick = document.getElementById('siamsiStick');
+            const btn = document.getElementById('shakeBtn');
+
+            // รีเซ็ตสถานะไม้เซียมซี และ ล็อคปุ่ม
+            stick.classList.remove('animate-stick');
+            stick.style.opacity = '0';
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            // เริ่มเขย่ากระบอก
+            cylinder.classList.add('animate-shake');
+
+            // เขย่าเป็นเวลา 1.5 วินาที
+            setTimeout(() => {
+                cylinder.classList.remove('animate-shake');
+
+                // ส่งไม้เซียมซีเด้งขึ้นมา
+                stick.classList.add('animate-stick');
+
+                // เมื่อไม้เด้งเสร็จ สุ่มเลือกคำทำนาย
+                setTimeout(() => {
+                    const randomIndex = Math.floor(Math.random() * fortuneList.length);
+                    const selectedFortune = fortuneList[randomIndex];
+
+                    // ดึง id และ text ออกมาจาก Object fortuneList ให้ถูกต้อง
+                    const fortuneId = selectedFortune.id || (randomIndex + 1);
+                    const fortuneText = selectedFortune.text || selectedFortune.message || selectedFortune;
+
+                    showResult(fortuneId, fortuneText);
+                }, 900);
+            }, 1500);
+        }
+
+        //ฟังก์ชันแสดงผลลัพธ์คำทำนาย
+        function showResult(num, text) {
+            const modal = document.getElementById('resultModal');
+            const modalContent = document.getElementById('modalContent');
+            const resultNumber = document.getElementById('resultNumber');
+            const resultText = document.getElementById('resultText');
+
+            resultNumber.innerText = `หมายเลข ${num}`; // แสดงหมายเลขเซียมซี
+            resultText.innerText = text; // แสดงคำทำนายเซียมซี
+
+            modal.classList.remove('hidden'); // แสดง modal
+            setTimeout(() => {
+                modal.classList.remove('opacity-0'); // แสดง modal
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        //ฟังก์ชันปิดผลลัพธ์คำทำนาย
+        function closeModal() {
+            const modal = document.getElementById('resultModal');
+            const modalContent = document.getElementById('modalContent');
+            const btn = document.getElementById('shakeBtn');
+
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+
+                isShaking = false;
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }, 300);
+        }
+    </script>
+</body>
+
+</html>

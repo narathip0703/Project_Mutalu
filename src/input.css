@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Chonburi&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@theme {
+  --font-kanit: 'Kanit', sans-serif;
+  --font-chonburi: 'Chonburi', cursive;
+  --color-muta-dark: #0F0E17;
+  /* สีพื้นหลังมืดของเว็บ */
+  --color-muta-card: rgba(38, 34, 62, 0.5);
+  /* พื้นหลังโปร่งใส */
+  --color-muta-accent: #d261ff;
+  /* สีม่วงสดใสสไตล์มูเตลู */
+  --color-muta-highlight: #cd4eff;
+  /* สีม่วงสดใสสไตล์มูเตลู */
+  --color-muta-footer: #150336;
+  /* สีพื้นหลังมืดของเว็บ */
+
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-gradient-shift: gradientShift 3s ease infinite;
+
+  /* อนิเมชันให้ข้อความลอยขึ้น-ลงนุ่มนวล */
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  /* อนิเมชันขยับการไล่สีเฉดข้อความแบบเคลื่อนไหว */
+  @keyframes gradientShift {
+
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+}
+
+/*ตั้งค่ารีเซ็ตพื้นฐานและภาพพื้นหลังเว็บ*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-kanit, 'Kanit', sans-serif);
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* ตรึงรูปพื้นหลังไว้ไม่ให้เคลื่อนที่ตามการเลื่อนหน้า */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0F0E17;
+  background-image: url('../img/bg.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* สไตล์กระจกมัว */
+.glass-panel {
+  background: rgba(38, 34, 62, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(210, 97, 255, 0.3);
+}
+
+/* สไตล์กระจกมัวส่วนหัว */
+.glass-header {
+  background: rgba(38, 34, 62, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(210, 97, 255, 0.2);
+}
+
+/*แถบเมนูนำทางและเมนูมือถือ */
+header {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 12px 5%;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 1.625rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.menu-toggle:hover {
+  color: #d261ff;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 1.125rem;
+}
+
+.nav-menu a {
+  position: relative;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  padding: 4px 0;
+}
+
+.nav-menu a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 50%;
+  background-color: #d261ff;
+  transition: all 0.3s ease-in-out;
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px #000000;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: #d261ff;
+  transform: translateY(-2px);
+  text-shadow: 0 0 8px rgba(210, 97, 255, 0.6);
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  header {
+    justify-content: space-between;
+    padding: 12px 20px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(20, 15, 38, 0.95);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(210, 97, 255, 0.3);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+  }
+
+  .nav-menu.active {
+    display: flex !important;
+  }
+}
+
+/* ตัวอักษรสีเฉดนีออนเคลื่อนไหว */
+.tarot-highlight-gradient {
+  background: linear-gradient(90deg, #cd4eff, #ff6ec7, #ffc800, #cd4eff);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 3s ease infinite;
+  filter: drop-shadow(0 0 8px rgba(205, 78, 255, 0.6));
+}
+
+/* แถบเลื่อนสำรับไพ่ */
+.all-cards::-webkit-scrollbar {
+  height: 8px;
+  transition: height 0.3s ease;
+}
+
+.all-cards.scrollbar-hovered::-webkit-scrollbar {
+  height: 12px;
+}
+
+.all-cards::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  margin: 0 20px;
+}
+
+.all-cards::-webkit-scrollbar-thumb {
+  background: rgba(210, 97, 255, 0.6);
+  border-radius: 10px;
+}
+
+.all-cards::-webkit-scrollbar-thumb:hover {
+  background: rgba(210, 97, 255, 1);
+}
+
+/* สไตล์หลังการ์ดไพ่ทาโรต์ */
+.card-back {
+  background: linear-gradient(135deg, #15062b 0%, #2d0854 50%, #581c87 100%);
+  background-color: #15062b;
+}
+
+.card-back-dashed::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+  border: 2px dashed rgba(210, 97, 255, 0.7);
+  /* เส้นปรุสีม่วงใสรอบๆ หลังไพ่ */
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .card-back-dashed::before {
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    border-radius: 8px;
+  }
+}

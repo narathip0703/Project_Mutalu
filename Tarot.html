@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="./img/Mutalu.png">
+    <title>Mutalu - ดูดวงไพ่ทาโร่</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./src/output.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex flex-col bg-[#0F0E17] text-white">
+
+    <div id="header-container"></div>
+
+    <div class="main-content w-full max-w-[1400px] mx-auto px-2.5 sm:px-5 pb-10">
+
+        <div class="exprass flex items-center justify-center w-[96%] sm:w-[94%] md:w-[90%] max-w-[1000px] mx-auto my-7 
+            p-4 sm:p-6 md:p-[30px_35px] text-center glass-panel rounded-2xl text-white">
+            <p class="text-sm sm:text-base md:text-[1.1rem] text-left leading-relaxed font-medium m-0">
+                <strong class="text-[#a159be] text-base sm:text-lg md:text-xl font-bold">ไพ่ทาโรต์ชุดใหญ่ หรือ Major
+                    Arcana</strong>
+                มีทั้งหมด 22 ใบ
+                เป็นศาสตร์แห่งการพยากรณ์ที่มีมานานแล้ว ไม่ทราบประวัติที่แน่นอน เป็น "ไพ่แห่งชีวิต"
+                ภาพบนไพ่แสดงถึงความคิดอ่านอย่างลี้ลับ มีความแม่นยำในการทำนาย จึงเป็นที่นิยมกันอย่างแพร่หลาย
+                ใช้ในการทำนาย พยากรณ์ ทั้งเรื่องหน้าที่การงาน ความรัก เรื่องราวในอนาคต เป็นต้น
+            </p>
+        </div>
+
+        <div
+            class="tarot-heading-text my-7 flex flex-col justify-center items-center text-center px-4 animate-[float_3s_ease-in-out_infinite]">
+            <p
+                class="tarot-heading text-white text-2xl sm:text-3xl md:text-[2.2rem] mt-3.5 mb-2 font-bold tracking-wide">
+                ดูดวง<strong class="tarot-highlight tarot-highlight-gradient font-extrabold">ไพ่ทาโร่</strong>เริ่ดๆ</p>
+            <p class="tarot-description text-[#9e9e9e] mt-0 text-sm sm:text-base">ทำจิตใจให้สงบ ระลึกถึงสิ่งศักดิ์สิทธิ์
+                แล้วเลือกไพ่ให้ครบ 3 ใบ เพื่อทำนายดวงชะตา</p>
+        </div>
+
+        <div class="cards-choose-title flex justify-between items-center text-white text-sm sm:text-base 
+            md:text-[1.1rem] font-normal w-[96%] sm:w-[94%] md:w-[90%] max-w-[700px] mx-auto mt-5 mb-2.5 px-2.5">
+            <span><i class="fa-solid fa-wand-magic-sparkles text-[#ffc800]"></i> &nbsp; ไพ่ที่คุณเลือก</span>
+            <span class="text-[#ffc800] font-bold" id="card-counter">0/3</span>
+        </div>
+
+        <div class="cards-choose flex flex-row justify-center items-center mx-auto my-2.5 mb-7 w-[96%] sm:w-[94%] 
+            md:w-[90%] max-w-[700px] min-h-[160px] sm:min-h-[190px] gap-2.5 sm:gap-5 md:gap-[30px] glass-panel 
+            rounded-2xl text-white p-3 sm:p-5">
+            <div class="card flex items-center justify-center text-xl sm:text-2xl md:text-[1.8rem] font-semibold 
+            text-[#bdbdbd] w-[72px] sm:w-[85px] md:w-[95px] h-[108px] sm:h-[128px] md:h-[142px] bg-[#676767]/30 
+            rounded-xl sm:rounded-2xl border-2 border-dashed border-[#d261ff]/50 backdrop-blur-md transition-all duration-300 shrink-0"
+                id="card-slot-0">1</div>
+            <div class="card flex items-center justify-center text-xl sm:text-2xl md:text-[1.8rem] font-semibold 
+            text-[#bdbdbd] w-[72px] sm:w-[85px] md:w-[95px] h-[108px] sm:h-[128px] md:h-[142px] bg-[#676767]/30 
+            rounded-xl sm:rounded-2xl border-2 border-dashed border-[#d261ff]/50 backdrop-blur-md transition-all duration-300 shrink-0"
+                id="card-slot-1">2</div>
+            <div class="card flex items-center justify-center text-xl sm:text-2xl md:text-[1.8rem] font-semibold 
+            text-[#bdbdbd] w-[72px] sm:w-[85px] md:w-[95px] h-[108px] sm:h-[128px] md:h-[142px] bg-[#676767]/30 
+            rounded-xl sm:rounded-2xl border-2 border-dashed border-[#d261ff]/50 backdrop-blur-md transition-all duration-300 shrink-0"
+                id="card-slot-2">3</div>
+        </div>
+
+        <button class="flex justify-center items-center w-[90%] max-w-[400px] mx-auto my-2.5 mb-7 rounded-2xl text-lg 
+            sm:text-xl font-bold transition-all duration-300 opacity-50 cursor-not-allowed bg-[#676767]/30 text-gray-400 
+            border border-white/10 shadow-none" style="padding: 20px 40px;" id="result-btn"
+            disabled>ดูผลการทำนาย</button>
+        <div class="all-cards-wrapper w-[95%] sm:w-[94%] md:w-[92%] max-w-[1200px] mx-auto my-5 py-4 overflow-hidden 
+            bg-[#19142d]/40 rounded-2xl border border-[#d261ff]/20">
+            <p class="scroll-hint text-center text-[#d261ff]/90 text-xs sm:text-sm my-1 mb-3.5 tracking-wider"><i
+                    class="fa-solid fa-left-right"></i> &nbsp; เลื่อนซ้าย-ขวา เพื่อดูไพ่ทั้งหมด</p>
+            <div
+                class="draw-button-container flex justify-center sm:justify-end items-center my-2.5 mb-4 w-full sm:pr-6">
+                <button
+                    class="draw-button bg-[#752e84] border-0 text-[#ffb700] px-4 py-2 rounded-lg sm:rounded-xl 
+                    text-sm sm:text-base font-semibold cursor-pointer transition-all duration-300 flex items-center 
+                    gap-2 shadow-[0_4px_10px_rgba(205,78,255,0.4)] hover:bg-[#ff6ec7] hover:-translate-y-0.5 hover:shadow-[0_6px_14px_rgba(205,78,255,0.6)] active:translate-y-0"
+                    id="draw-button">
+                    <i class="fa-solid fa-shuffle"></i> สับไพ่
+                </button>
+            </div>
+            <div class="all-cards flex flex-nowrap justify-start items-end px-5 pt-10 sm:p-7 md:p-[30px_40px_30px_70px] 
+            overflow-x-auto overflow-y-hidden scroll-smooth" id="all-cards-container">
+            </div>
+        </div>
+
+    </div>
+
+    <div id="footer-container"></div>
+
+    <script>
+
+        // โหลด Header
+        fetch('./head-foot/header.html')
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById('header-container').innerHTML = data;
+            });
+        // โหลด Footer
+        fetch('./head-foot/footer.html')
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById('footer-container').innerHTML = data;
+            });
+
+        // เอาไว้ซ่อนเมนูเมื่อใช้ในมือถือ
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        //ตรวจสอบว่ามี Element ทั้งสองจริงในหน้านี้หรือไม่ (ป้องกัน Error)
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', () => {
+                //ถ้าไฮไลท์เมนูอยู่ให้เอาออกถ้าไม่มีให้ไฮไลท์เมนู
+                navMenu.classList.toggle('active');
+
+                // สลับรูป ไอคอน
+                const icon = menuToggle.querySelector('i');
+                if (navMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        }
+
+        // Card Selection
+        const container = document.getElementById('all-cards-container');//Container รวมไพ่
+        const cardCounter = document.getElementById('card-counter');//นับจำนวนไพ่
+        const cardSlots = [0, 1, 2].map(i => document.getElementById('card-slot-' + i)); //ตำแหน่งไพ่ 0,1,2
+        const selectedCards = []; // เก็บ data-id ที่เลือกไว้
+        const resultBtn = document.getElementById('result-btn'); //เอาไว้กดเพื่อดูผลการทำนาย
+
+        // สำรับไพ่ 22 ใบ (ค่า 0-21)
+        let currentDeck = Array.from({ length: 22 }, (_, i) => i); //Array.from ใช้สร้างอาร์เรย์ใหม่ที่มีขนาด 22 ช่อง (เลข 0 ถึง 21) เพื่อจำลองสำรับไพ่ทั้งใบ
+
+        // ฟังก์ชันสุ่มลำดับไพ่ (Fisher-Yates Shuffle) ในการสุ่มสลับลำดับเลข 0-21 ในอาร์เรย์ currentDeck เพื่อให้ไพ่วางคละตำแหน่งกันจริงทุกครั้ง
+        function shuffleDeck() {
+            for (let i = currentDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [currentDeck[i], currentDeck[j]] = [currentDeck[j], currentDeck[i]];
+            }
+        }
+
+        // อัพเดตปุ่มดูผล
+        function updateResultButton() {
+            if (!resultBtn) return;
+            if (selectedCards.length === 3) {
+                resultBtn.disabled = false;
+                resultBtn.className = 'flex justify-center items-center w-[90%] max-w-[400px] mx-auto my-2.5 mb-7 rounded-2xl text-lg sm:text-xl font-bold transition-all duration-300 cursor-pointer bg-[#752e84] text-[#ffc800] border-2 border-[#d261ff] shadow-[0_0_20px_rgba(210,97,255,0.6)] hover:bg-[#8e36a0] hover:scale-105 active:scale-95';
+                resultBtn.style.padding = '10px 20px';
+            } else {
+                resultBtn.disabled = true;
+                resultBtn.className = 'flex justify-center items-center w-[90%] max-w-[400px] mx-auto my-2.5 mb-7 rounded-2xl text-lg sm:text-xl font-bold transition-all duration-300 opacity-50 cursor-not-allowed bg-[#676767]/30 text-gray-400 border glass-panel shadow-none';
+                resultBtn.style.padding = '10px 20px';
+            }
+        }
+
+        // สร้างการ์ด 22 ใบตามลำดับที่ถูกสุ่ม
+        function renderCards() {
+            container.innerHTML = '';
+
+            // forEach() ใช้คำสั่งวนซ้ำเพื่อทำงานกับข้อมูลในอาร์เรย์ทีละตัว
+            currentDeck.forEach((cardId) => {
+                const card = document.createElement('div'); //ใช้สร้าง Element <div>
+                card.className = 'card-back card-back-dashed flex items-center justify-center text-[1.2rem] sm:text-[1.4rem] md:text-[1.8rem] font-semibold text-[#bdbdbd] w-[80px] sm:w-[90px] md:w-[110px] min-w-[80px] sm:min-w-[90px] md:min-w-[110px] h-[120px] sm:h-[135px] md:h-[165px] min-h-[120px] sm:min-h-[135px] md:min-h-[165px] shrink-0 rounded-[12px] sm:rounded-[16px] border-2 border-[#d261ff] -ml-[40px] sm:-ml-[45px] md:-ml-[55px] transition-all duration-300 relative z-1 cursor-pointer hover:-translate-y-6 hover:z-15 hover:shadow-[0_10px_20px_rgba(210,97,255,0.4)] first:ml-0'; //ปรับแต่งการแสดงผลและขนาด
+
+                card.setAttribute('data-id', cardId); //กำหนดค่า data-id
+                if (selectedCards.includes(String(cardId))) { //ถ้ามีการเลือกไพ่แล้ว
+                    card.classList.add('card-selected', '!border-[#ffc800]', '!shadow-[0_0_16px_rgba(255,200,0,0.8)]', '!-translate-y-4', '!z-20'); //เพิ่มการแสดงผล
+                }
+                card.innerHTML = '<i class="fa-solid fa-yin-yang"></i>'; //ใส่ไอคอนหยินหยาง
+                container.appendChild(card);
+
+                //เมื่อคลิกที่การ์ด
+                card.addEventListener('click', () => {
+                    const id = card.getAttribute('data-id'); //ดึงค่า data-id
+                    const alreadySelected = selectedCards.indexOf(id); //หาว่ามีการเลือกไพ่แล้วหรือยัง
+
+                    if (alreadySelected !== -1) {
+                        // ยกเลิกการเลือก
+                        selectedCards.splice(alreadySelected, 1);
+                    } else {
+                        if (selectedCards.length >= 3) return; // เต็มแล้ว 3 ใบ
+                        selectedCards.push(id);
+                    }
+
+                    renderCards();
+
+                    // อัปเดต slot
+                    cardSlots.forEach((slot, idx) => {
+                        if (selectedCards[idx] !== undefined) {
+                            slot.classList.add('filled', '!bg-[#641e96]/60', '!border-solid', '!border-[#d261ff]/90', '!text-[#ffc800]', '!text-2xl', 'sm:!text-3xl', 'md:!text-[2.2rem]', '!shadow-[0_0_16px_rgba(210,97,255,0.5)]');
+                            slot.innerHTML = '<i class="fa-solid fa-check"></i>';
+                        } else {
+                            slot.classList.remove('filled', '!bg-[#641e96]/60', '!border-solid', '!border-[#d261ff]/90', '!text-[#ffc800]', '!text-2xl', 'sm:!text-3xl', 'md:!text-[2.2rem]', '!shadow-[0_0_16px_rgba(210,97,255,0.5)]');
+                            slot.innerHTML = (idx + 1).toString();
+                        }
+                    });
+
+                    // อัปเดต counter
+                    cardCounter.textContent = selectedCards.length + '/3';
+                    updateResultButton();
+                });
+            });
+        }
+
+        // สุ่มไพ่ครั้งแรกแล้วแสดงผล
+        shuffleDeck();
+        renderCards();
+        updateResultButton();
+
+        // สุ่มไพ่
+        const drawButton = document.getElementById('draw-button');
+        if (drawButton) {
+            drawButton.addEventListener('click', () => {
+                // ล้างการเลือกไพ่เดิมออกทั้งหมด
+                selectedCards.length = 0;
+
+                // ล้างค่าไพ่ทั้ง 3 ช่อง
+                cardSlots.forEach((slot, idx) => {
+                    slot.classList.remove('filled', '!bg-[#641e96]/60', '!border-solid', '!border-[#d261ff]/90', '!text-[#ffc800]', '!text-2xl', 'sm:!text-3xl', 'md:!text-[2.2rem]', '!shadow-[0_0_16px_rgba(210,97,255,0.5)]');
+                    slot.innerHTML = (idx + 1).toString();
+                });
+
+                // อัพเดตเค้าเตอร์
+                cardCounter.textContent = '0/3';
+                updateResultButton();
+
+                //ปรับแต่งการแสดงผลและขนาด
+                container.style.opacity = '0.5';
+                setTimeout(() => {
+                    shuffleDeck();
+                    renderCards();
+                    container.style.opacity = '1';
+                }, 200);
+            });
+        }
+
+        // ปรับแต่งการแสดงผลและขนาด
+        container.addEventListener('mouseenter', () => {
+            container.classList.add('scrollbar-hovered');
+        });
+
+        // ปรับแต่งการแสดงผลและขนาด
+        container.addEventListener('mouseleave', () => {
+            container.classList.remove('scrollbar-hovered');
+        });
+
+        // ไปยังหน้า ดูผลการทำนาย เมื่อคลิกปุ่มผลลัพธ์
+        if (resultBtn) {
+            resultBtn.addEventListener('click', () => {
+                if (selectedCards.length === 3) {
+                    localStorage.setItem('selectedTarotCards', JSON.stringify(selectedCards));
+                    window.location.href = './result.html';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
