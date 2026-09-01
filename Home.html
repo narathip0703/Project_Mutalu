@@ -105,11 +105,34 @@
 
     <script>
 
-        // โหลด Header
+        // โหลด Header และตั้งค่า Active Navbar
         fetch('./head-foot/header.html')
             .then(res => res.text())
             .then(data => {
                 document.getElementById('header-container').innerHTML = data;
+                // ตรวจสอบหน้าปัจจุบันและเพิ่ม class active
+                let currentPage = window.location.pathname.split('/').pop() || 'Home.html';
+                document.querySelectorAll('.nav-menu a').forEach(link => {
+                    if (link.getAttribute('href') === currentPage) {
+                        link.classList.add('active');
+                    }
+                });
+                // รองรับปุ่มเมนูมือถือ Toggle
+                const menuToggle = document.getElementById('menu-toggle');
+                const navMenu = document.getElementById('nav-menu');
+                if (menuToggle && navMenu) {
+                    menuToggle.addEventListener('click', () => {
+                        navMenu.classList.toggle('active');
+                        const icon = menuToggle.querySelector('i');
+                        if (navMenu.classList.contains('active')) {
+                            icon.classList.remove('fa-bars');
+                            icon.classList.add('fa-xmark');
+                        } else {
+                            icon.classList.remove('fa-xmark');
+                            icon.classList.add('fa-bars');
+                        }
+                    });
+                }
             });
         // โหลด Footer
         fetch('./head-foot/footer.html')
@@ -117,28 +140,6 @@
             .then(data => {
                 document.getElementById('footer-container').innerHTML = data;
             });
-
-        // เอาไว้ซ่อนเมนูเมื่อใช้ในมือถือ
-        const menuToggle = document.getElementById('menu-toggle');
-        const navMenu = document.getElementById('nav-menu');
-
-        //ตรวจสอบว่ามี Element ทั้งสองจริงในหน้านี้หรือไม่ (ป้องกัน Error)
-        if (menuToggle && navMenu) {
-            menuToggle.addEventListener('click', () => {
-                //ถ้าไฮไลท์เมนูอยู่ให้เอาออกถ้าไม่มีให้ไฮไลท์เมนู
-                navMenu.classList.toggle('active');
-
-                // สลับรูป ไอคอน
-                const icon = menuToggle.querySelector('i');
-                if (navMenu.classList.contains('active')) {
-                    icon.classList.remove('fa-bars');
-                    icon.classList.add('fa-xmark');
-                } else {
-                    icon.classList.remove('fa-xmark');
-                    icon.classList.add('fa-bars');
-                }
-            });
-        }
 
     </script>
 </body>

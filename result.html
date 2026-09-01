@@ -19,6 +19,22 @@
 
     <div id="header-container"></div>
 
+    <!-- Page Loader Overlay -->
+    <div id="page-loader"
+        class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0F0E17] transition-opacity duration-500 pointer-events-none opacity-0">
+        <!-- ไอคอนลูกแก้ว / วงแหวนเวทย์หมุน -->
+        <div class="relative w-20 h-20 flex items-center justify-center">
+            <div
+                class="absolute inset-0 rounded-full border-4 border-t-[#d261ff] border-r-transparent border-b-[#752e84] border-l-transparent animate-spin">
+            </div>
+            <i
+                class="fa-solid fa-wand-magic-sparkles text-2xl text-[#d261ff] drop-shadow-[0_0_10px_#d261ff] animate-pulse"></i>
+        </div>
+        <p class="mt-4 text-[#d261ff] font-['Chonburi'] tracking-widest text-lg animate-pulse">กำลังเชื่อมต่อโชคชะตา...
+        </p>
+    </div>
+
+
     <div class="main-content w-full max-w-[1000px] mx-auto px-4 py-8 pb-14 flex flex-col gap-6">
 
         <div
@@ -162,6 +178,44 @@
                 });
             })
             .catch(err => console.error("Error loading tarotData.json:", err));
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const loader = document.getElementById('page-loader');
+
+            // 1. เมื่อเข้าหน้าเว็บ ให้ซ่อน Loader ออกไปอย่างนุ่มนวล
+            if (loader) {
+                loader.classList.remove('opacity-100', 'pointer-events-auto');
+                loader.classList.add('opacity-0', 'pointer-events-none');
+            }
+
+            // 2. ดักจับการคลิกลิงก์ <a> ทั้งหมดในหน้า เพื่อแสดง Loader ก่อนเปลี่ยนหน้า
+            document.querySelectorAll('a').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetUrl = this.getAttribute('href');
+
+                    // ตรวจสอบว่าเป็นลิงก์ภายในเว็บ (ไม่ใช่ #, javascript:, หรือเปิดแท็บใหม่)
+                    if (targetUrl &&
+                        !targetUrl.startsWith('#') &&
+                        !targetUrl.startsWith('javascript:') &&
+                        this.getAttribute('target') !== '_blank') {
+
+                        e.preventDefault(); // หยุดการเปลี่ยนหน้าทันทีชั่วคราว
+
+                        // แสดงหน้า Loading ขึ้นมา
+                        if (loader) {
+                            loader.classList.remove('opacity-0', 'pointer-events-none');
+                            loader.classList.add('opacity-100', 'pointer-events-auto');
+                        }
+
+                        // หน่วงเวลา 400ms เพื่อให้ผู้ใช้เห็นเอฟเฟกต์การโหลด แล้วจึงเปลี่ยนหน้าจริง
+                        setTimeout(() => {
+                            window.location.href = targetUrl;
+                        }, 400);
+                    }
+                });
+            });
+        });
+
     </script>
 </body>
 

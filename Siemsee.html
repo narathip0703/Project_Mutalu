@@ -158,14 +158,37 @@
 
     </main>
 
-    <div id="footer-container"></div>]
+    <div id="footer-container" class="w-full mt-auto"></div>
 
     <script>
-        // โหลด Header
+        // โหลด Header และตั้งค่า Active Navbar
         fetch('./head-foot/header.html')
             .then(res => res.text())
             .then(data => {
                 document.getElementById('header-container').innerHTML = data;
+                // ตรวจสอบหน้าปัจจุบันและเพิ่ม class active
+                let currentPage = window.location.pathname.split('/').pop() || 'Home.html';
+                document.querySelectorAll('.nav-menu a').forEach(link => {
+                    if (link.getAttribute('href') === currentPage) {
+                        link.classList.add('active');
+                    }
+                });
+                // รองรับปุ่มเมนูมือถือ Toggle
+                const menuToggle = document.getElementById('menu-toggle');
+                const navMenu = document.getElementById('nav-menu');
+                if (menuToggle && navMenu) {
+                    menuToggle.addEventListener('click', () => {
+                        navMenu.classList.toggle('active');
+                        const icon = menuToggle.querySelector('i');
+                        if (navMenu.classList.contains('active')) {
+                            icon.classList.remove('fa-bars');
+                            icon.classList.add('fa-xmark');
+                        } else {
+                            icon.classList.remove('fa-xmark');
+                            icon.classList.add('fa-bars');
+                        }
+                    });
+                }
             });
         // โหลด Footer
         fetch('./head-foot/footer.html')
@@ -173,23 +196,6 @@
             .then(data => {
                 document.getElementById('footer-container').innerHTML = data;
             });
-
-        const menuToggle = document.getElementById('menu-toggle');
-        const navMenu = document.getElementById('nav-menu');
-
-        if (menuToggle && navMenu) {
-            menuToggle.addEventListener('click', () => {
-                navMenu.classList.toggle('active');
-                const icon = menuToggle.querySelector('i');
-                if (navMenu.classList.contains('active')) {
-                    icon.classList.remove('fa-bars');
-                    icon.classList.add('fa-xmark');
-                } else {
-                    icon.classList.remove('fa-xmark');
-                    icon.classList.add('fa-bars');
-                }
-            });
-        }
 
         let isShaking = false; // ป้องกันการเขย่าซ้ำซ้อน
         let fortuneList = []; // Array สำหรับเก็บคำทำนายจาก JSON
