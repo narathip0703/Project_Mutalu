@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <meta charset="UTF-8">
@@ -55,7 +55,7 @@
 
             /* ไม้พุ่งลอยขึ้นเหนือปากกระบอก */
             100% {
-                transform: translateY(-120px);
+                transform: translateY(-90px);
                 opacity: 1;
             }
 
@@ -167,9 +167,11 @@
             .then(data => {
                 document.getElementById('header-container').innerHTML = data;
                 // ตรวจสอบหน้าปัจจุบันและเพิ่ม class active
-                let currentPage = window.location.pathname.split('/').pop() || 'Home.html';
+                let current = (window.location.pathname.split('/').pop() || 'Home').replace('.html', '').toLowerCase();
+                if (current === '') current = 'home';
                 document.querySelectorAll('.nav-menu a').forEach(link => {
-                    if (link.getAttribute('href') === currentPage) {
+                    let linkPage = (link.getAttribute('href') || '').split('/').pop().replace('.html', '').toLowerCase();
+                    if (linkPage === current) {
                         link.classList.add('active');
                     }
                 });
@@ -189,6 +191,16 @@
                         }
                     });
                 }
+                // โหลด auth.js และเรียก checkAuthStatus หลัง header inject
+                if (!window.authScriptLoaded) {
+                    window.authScriptLoaded = true;
+                    const authScript = document.createElement('script');
+                    authScript.src = './head-foot/auth.js';
+                    authScript.onload = () => { if (window.checkAuthStatus) window.checkAuthStatus(); };
+                    document.head.appendChild(authScript);
+                } else if (window.checkAuthStatus) {
+                    window.checkAuthStatus();
+                }
             });
         // โหลด Footer
         fetch('./head-foot/footer.html')
@@ -198,20 +210,38 @@
             });
 
         let isShaking = false; // ป้องกันการเขย่าซ้ำซ้อน
-        let fortuneList = []; // Array สำหรับเก็บคำทำนายจาก JSON
+        let fortuneList = []; // Array สำหรับเก็บคำทำนาย
 
-        // 1. โหลดไฟล์ JSON เมื่อเปิดหน้าเว็บ
-        window.addEventListener('DOMContentLoaded', () => {
-            fetch('./js/fortunes.json')
-                .then(response => {
-                    if (!response.ok) throw new Error('Network response was not ok');
-                    return response.json();
-                })
-                .then(data => {
-                    fortuneList = data; // เก็บรายการคำทำนายเซียมซีทั้งหมดลงในอาร์เรย์ fortuneList
-                })
-                .catch(error => console.error('Error loading JSON:', error));
-        });
+        // โหลดข้อมูลคำทำนายจาก API MongoDB (พร้อมระบบ fallback สำรอง)
+        async function fetchFortunes() {
+            try {
+                const response = await fetch('/api/fortunes');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (Array.isArray(data) && data.length > 0) {
+                        fortuneList = data;
+                        console.log('โหลดคำทำนายจาก MongoDB สำเร็จ:', fortuneList.length, 'ใบ');
+                        return;
+                    }
+                }
+            } catch (error) {
+                console.warn('ไม่สามารถเชื่อมต่อ /api/fortunes ได้ สลับไปใช้ fortunes.json สำรอง:', error);
+            }
+
+            // สำรอง (Fallback): เผื่อยังไม่ได้เริ่มเซิร์ฟเวอร์หรือเปิดหน้าเว็บแบบ static
+            try {
+                const fallbackResponse = await fetch('./js/fortunes.json');
+                if (fallbackResponse.ok) {
+                    fortuneList = await fallbackResponse.json();
+                    console.log('โหลดคำทำนายจาก fortunes.json สำรอง สำเร็จ');
+                }
+            } catch (fallbackError) {
+                console.error('เกิดข้อผิดพลาดในการโหลดคำทำนายสำรอง:', fallbackError);
+            }
+        }
+
+        // เรียกโหลดคำทำนายเมื่อเปิดหน้าเว็บ
+        window.addEventListener('DOMContentLoaded', fetchFortunes);
 
         //ฟังก์ชันเขย่า
         function startShake() {
@@ -220,7 +250,11 @@
 
             // เช็คว่าโหลดข้อมูลจาก JSON เสร็จเรียบร้อยแล้วหรือยัง
             if (fortuneList.length === 0) {
-                alert('กำลังโหลดข้อมูลคำทำนาย กรุณาลองใหม่อีกครั้ง');
+                if (window.notifyToast) {
+                    window.notifyToast({ icon: 'info', title: 'กำลังโหลดข้อมูลคำทำนาย กรุณาลองใหม่อีกครั้ง' });
+                } else {
+                    alert('กำลังโหลดข้อมูลคำทำนาย กรุณาลองใหม่อีกครั้ง');
+                }
                 return;
             }
 
@@ -269,6 +303,17 @@
 
             resultNumber.innerText = `หมายเลข ${num}`; // แสดงหมายเลขเซียมซี
             resultText.innerText = text; // แสดงคำทำนายเซียมซี
+
+            // บันทึกประวัติเซียมซีลงเซิร์ฟเวอร์อัตโนมัติหากผู้ใช้ล็อกอินอยู่
+            fetch('/api/history', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    category: 'siemsee',
+                    selectedItems: [`เซียมซีใบที่ ${num}`],
+                    prediction: text
+                })
+            }).catch(() => { });
 
             modal.classList.remove('hidden'); // แสดง modal
             setTimeout(() => {

@@ -115,16 +115,15 @@
                     ต้องการให้คนอื่นยอมรับในความคิดเห็นของตนเอง จนบางครั้งอาจดูเป็นคนหัวดื้อและหัวรั้นได้
                     อย่างไรก็ตาม คนเกิดวันพฤหัสก็เป็นคนที่จริงใจ ซื่อสัตย์ และรักในความยุติธรรม
                     <br><br>
-                    นิสัยตามวันเกิดของคนเกิดวันนี้ที่ต้องระวังคือ เป็นคนขี้เบื่อ ทำอะไรไม่ค่อยอดทน
-                    และมักจะใช้คำพูดที่รุนแรงหรือทำร้ายความรู้สึกคนอื่นโดยไม่ได้ตั้งใจ
+                    นิสัยตามวันเกิดของคนเกิดวันนี้ที่ต้องระวังคือ ความยึดมั่นถือมั่น เจ้าระเบียบ
+                    และบางครั้งอาจเข้มงวดกับตนเองและคนรอบข้างมากจนเกินไป
                 </p>
 
                 <h1 class="text-2xl font-bold text-orange-400 my-3">ข้อดี-ข้อเสียนิสัยตามวันเกิด (วันพฤหัส)</h1>
                 <p>
-                    <strong class="text-gray-200">- ข้อดี</strong> : ฉลาด มีไหวพริบ และเป็นที่ชื่นชอบของคนรอบข้าง
+                    <strong class="text-gray-200">- ข้อดี</strong> : มีความเป็นผู้นำ มีคุณธรรม ซื่อสัตย์ รักความยุติธรรม
                     <br>
-                    <strong class="text-gray-200">- ข้อเสีย</strong> : วอกแวก ขี้เบื่อ ทำอะไรไม่ค่อยอดทน
-                    และมักจะใช้คำพูดที่รุนแรงหรือทำร้ายความรู้สึกคนอื่นโดยไม่ได้ตั้งใจ
+                    <strong class="text-gray-200">- ข้อเสีย</strong> : หัวดื้อ เชื่อมั่นในตนเองสูงเกินไป ยึดติดกับความคิดตนเอง
                 </p>
             </div>
 
@@ -177,8 +176,7 @@
                     <br><br>
                     เป็นคนซื่อสัตย์ จริงใจมาก ภายนอกดูเป็นคนขี้อาย ไม่กล้าแสดงออก เป็นคนในชีวิตในกรอบ
                     แต่ความจริงแล้วชอบการผจญภัยและใช้ชีวิตโลดโผนมาก ชอบทำอะไรเสี่ยง ๆ ทั้งกิจกรรมเอ็กซ์ตรีม
-                    และการใช้ชีวิตแบบตามใจตัวเอง ดังนั้นขอแนะนำว่าให้ทำประกันชีวิต กับ แรบบิท แคร์ เผื่อไว้ อุ่นใจ
-                    ใช้ชีวิตได้แบบเต็มที่ไร้กังวล
+                    และการใช้ชีวิตแบบตามใจตัวเอง ชอบความท้าทาย และพร้อมเปิดรับสิ่งใหม่อยู่เสมอ
                 </p>
                 <h1 class="text-2xl font-bold text-red-400 my-3">ข้อดี-ข้อเสียนิสัยตามวันเกิด (วันอาทิตย์)</h1>
                 <p>
@@ -201,9 +199,11 @@
             .then(data => {
                 document.getElementById('header-container').innerHTML = data;
                 // ตรวจสอบหน้าปัจจุบันและเพิ่ม class active
-                let currentPage = window.location.pathname.split('/').pop() || 'Home.html';
+                let current = (window.location.pathname.split('/').pop() || 'Home').replace('.html', '').toLowerCase();
+                if (current === '') current = 'home';
                 document.querySelectorAll('.nav-menu a').forEach(link => {
-                    if (link.getAttribute('href') === currentPage) {
+                    let linkPage = (link.getAttribute('href') || '').split('/').pop().replace('.html', '').toLowerCase();
+                    if (linkPage === current) {
                         link.classList.add('active');
                     }
                 });
@@ -222,6 +222,16 @@
                             icon.classList.add('fa-bars');
                         }
                     });
+                }
+                // โหลด auth.js และเรียก checkAuthStatus หลัง header inject
+                if (!window.authScriptLoaded) {
+                    window.authScriptLoaded = true;
+                    const authScript = document.createElement('script');
+                    authScript.src = './head-foot/auth.js';
+                    authScript.onload = () => { if (window.checkAuthStatus) window.checkAuthStatus(); };
+                    document.head.appendChild(authScript);
+                } else if (window.checkAuthStatus) {
+                    window.checkAuthStatus();
                 }
             });
         // โหลด Footer

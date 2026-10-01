@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="./img/Mutalu.png">
+    <title>เข้าสู่ระบบ / สมัครสมาชิก — Mutalu</title>
+    <meta name="description" content="เข้าสู่ระบบหรือสมัครสมาชิก Mutalu แพลตฟอร์มดูดวงออนไลน์ครบวงจร">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Chonburi&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', 'Noto Sans Thai', sans-serif;
+        }
+
+        /* Starfield */
+        .bg-stars {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-stars::before,
+        .bg-stars::after {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            background-image:
+                radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.7) 0%, transparent 100%),
+                radial-gradient(1px 1px at 80% 10%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 50% 70%, rgba(197, 140, 250, 0.6) 0%, transparent 100%),
+                radial-gradient(1px 1px at 10% 80%, rgba(255, 255, 255, 0.4) 0%, transparent 100%),
+                radial-gradient(1px 1px at 90% 60%, rgba(210, 97, 255, 0.5) 0%, transparent 100%),
+                radial-gradient(1px 1px at 35% 50%, rgba(255, 255, 255, 0.3) 0%, transparent 100%),
+                radial-gradient(2px 2px at 65% 25%, rgba(197, 140, 250, 0.4) 0%, transparent 100%),
+                radial-gradient(1px 1px at 75% 85%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+                radial-gradient(1px 1px at 15% 45%, rgba(210, 97, 255, 0.3) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 55% 15%, rgba(255, 255, 255, 0.6) 0%, transparent 100%);
+            animation: drift 60s linear infinite;
+        }
+
+        .bg-stars::after {
+            background-image:
+                radial-gradient(1px 1px at 40% 20%, rgba(255, 255, 255, 0.6) 0%, transparent 100%),
+                radial-gradient(1px 1px at 60% 75%, rgba(197, 140, 250, 0.5) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 25% 65%, rgba(210, 97, 255, 0.4) 0%, transparent 100%),
+                radial-gradient(1px 1px at 85% 40%, rgba(255, 255, 255, 0.4) 0%, transparent 100%),
+                radial-gradient(2px 2px at 5% 90%, rgba(197, 140, 250, 0.6) 0%, transparent 100%),
+                radial-gradient(1px 1px at 95% 5%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+                radial-gradient(1px 1px at 45% 95%, rgba(210, 97, 255, 0.3) 0%, transparent 100%);
+            animation-duration: 90s;
+            animation-direction: reverse;
+        }
+
+        @keyframes drift {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(-50px, -80px) rotate(0.5deg);
+            }
+        }
+
+        /* Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+            animation: pulse-orb 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse-orb {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes pulse-orb2 {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.15);
+                opacity: 1;
+            }
+        }
+
+        /* Card slide-up */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card-animate {
+            animation: slideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        /* Input focus icon color */
+        .input-wrapper:focus-within .input-icon {
+            color: #d261ff;
+        }
+
+        /* Active tab */
+        .tab-btn.active {
+            background: linear-gradient(135deg, #d261ff, #8b3dff);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(210, 97, 255, 0.4);
+        }
+
+        /* Custom input focus ring */
+        .form-input:focus {
+            outline: none;
+            border-color: #d261ff;
+            box-shadow: 0 0 0 3px rgba(210, 97, 255, 0.15);
+        }
+
+        /* Spinner */
+        .spinner {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* View toggle */
+        .view {
+            display: block;
+        }
+
+        .view.hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="min-h-dvh bg-[#0F0E17] text-white flex items-center justify-center">
+
+    <!-- Starfield & Orbs -->
+    <div class="bg-stars"></div>
+    <div class="orb" style="width:400px;height:400px;background:rgba(210,97,255,0.12);top:-150px;left:-100px;"></div>
+    <div class="orb"
+        style="width:350px;height:350px;background:rgba(139,61,255,0.1);bottom:-100px;right:-80px;animation-name:pulse-orb2;animation-delay:4s;">
+    </div>
+    <div class="orb"
+        style="width:200px;height:200px;background:rgba(197,140,250,0.08);top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:2s;">
+    </div>
+
+    <!-- Auth Card -->
+    <div class="card-animate relative z-10 w-full max-w-[440px] mx-6 my-6
+                bg-[#14121e]/90 backdrop-blur-xl
+                border border-[#d261ff]/35 rounded-3xl
+                shadow-[0_0_40px_rgba(210,97,255,0.15),0_25px_60px_rgba(0,0,0,0.5)]
+                px-9 py-10">
+
+        <!-- Logo -->
+        <a href="/Home" class="flex items-center justify-center gap-2 no-underline mb-8">
+            <img src="./img/Mutalu.png" alt="Mutalu Logo" width="38" height="38" class="object-contain">
+            <span class="text-[1.75rem] font-bold text-white" style="font-family:'Chonburi',cursive;">Mutalu</span>
+        </a>
+
+        <!-- Tab Bar -->
+        <div class="flex bg-white/5 rounded-[0.875rem] p-1 mb-8">
+            <button
+                class="tab-btn active flex-1 py-2.5 px-4 rounded-[0.625rem] border-none text-sm font-semibold cursor-pointer transition-all duration-300 text-gray-400"
+                id="tab-login" onclick="switchTab('login')">
+                เข้าสู่ระบบ
+            </button>
+            <button
+                class="tab-btn flex-1 py-2.5 px-4 rounded-[0.625rem] border-none text-sm font-semibold cursor-pointer transition-all duration-300 text-gray-400"
+                id="tab-register" onclick="switchTab('register')">
+                สมัครสมาชิก
+            </button>
+        </div>
+
+        <!-- ========== LOGIN VIEW ========== -->
+        <div id="view-login" class="view">
+            <form id="form-login" onsubmit="handleLoginPage(event)">
+
+                <!-- Email -->
+                <div class="mb-5">
+                    <label class="block text-sm text-gray-300 font-medium mb-2" for="login-email">อีเมล</label>
+                    <div class="input-wrapper relative">
+                        <i
+                            class="input-icon fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm transition-colors duration-200"></i>
+                        <input
+                            class="form-input w-full pl-11 pr-4 py-3 bg-[#0a0812]/80 border border-[#d261ff]/25 rounded-xl text-white text-[0.9rem] transition-all duration-200 placeholder-gray-600"
+                            style="font-family:inherit;" type="email" id="login-email" required
+                            placeholder="name@example.com" autocomplete="email">
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-5">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="text-sm text-gray-300 font-medium" for="login-password">รหัสผ่าน</label>
+                        <a href="#"
+                            class="text-[0.8rem] text-[#c58cfa] no-underline hover:opacity-70 hover:underline transition-opacity"
+                            onclick="switchTab('forgot'); return false;">ลืมรหัสผ่าน?</a>
+                    </div>
+                    <div class="input-wrapper relative">
+                        <i
+                            class="input-icon fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm transition-colors duration-200"></i>
+                        <input
+                            class="form-input w-full pl-11 pr-4 py-3 bg-[#0a0812]/80 border border-[#d261ff]/25 rounded-xl text-white text-[0.9rem] transition-all duration-200 placeholder-gray-600"
+                            style="font-family:inherit;" type="password" id="login-password" required
+                            placeholder="••••••••" autocomplete="current-password">
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-login" class="w-full mt-2 py-3.5
+                           bg-gradient-to-r from-[#d261ff] to-[#8b3dff]
+                           text-white font-bold text-base rounded-[0.875rem]
+                           shadow-[0_4px_20px_rgba(210,97,255,0.4)]
+                           hover:opacity-90 hover:-translate-y-px hover:shadow-[0_8px_25px_rgba(210,97,255,0.5)]
+                           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0
+                           transition-all duration-200 cursor-pointer"
+                    style="font-family:inherit;letter-spacing:0.02em;">
+                    <i class="fa-solid fa-right-to-bracket mr-1.5"></i>
+                    เข้าสู่ระบบ
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="flex items-center gap-3 my-6">
+                <div class="flex-1 h-px bg-white/[0.08]"></div>
+                <span class="text-[0.8rem] text-gray-600 whitespace-nowrap">หรือ</span>
+                <div class="flex-1 h-px bg-white/[0.08]"></div>
+            </div>
+
+            <p class="text-center text-sm text-gray-500 m-0">
+                ยังไม่มีบัญชีใช่ไหม?
+                <a href="#" onclick="switchTab('register'); return false;"
+                    class="text-[#c58cfa] no-underline font-semibold ml-1 hover:opacity-70 transition-opacity">
+                    สมัครสมาชิกฟรี
+                </a>
+            </p>
+        </div>
+
+        <!-- ========== REGISTER VIEW ========== -->
+        <div id="view-register" class="view hidden">
+            <form id="form-register" onsubmit="handleRegisterPage(event)">
+
+                <!-- Email -->
+                <div class="mb-5">
+                    <label class="block text-sm text-gray-300 font-medium mb-2" for="register-email">อีเมล</label>
+                    <div class="input-wrapper relative">
+                        <i
+                            class="input-icon fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm transition-colors duration-200"></i>
+                        <input
+                            class="form-input w-full pl-11 pr-4 py-3 bg-[#0a0812]/80 border border-[#d261ff]/25 rounded-xl text-white text-[0.9rem] transition-all duration-200 placeholder-gray-600"
+                            style="font-family:inherit;" type="email" id="register-email" required
+                            placeholder="name@example.com" autocomplete="email">
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-5">
+                    <label class="block text-sm text-gray-300 font-medium mb-2" for="register-password">รหัสผ่าน</label>
+                    <div class="input-wrapper relative">
+                        <i
+                            class="input-icon fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm transition-colors duration-200"></i>
+                        <input
+                            class="form-input w-full pl-11 pr-4 py-3 bg-[#0a0812]/80 border border-[#d261ff]/25 rounded-xl text-white text-[0.9rem] transition-all duration-200 placeholder-gray-600"
+                            style="font-family:inherit;" type="password" id="register-password" required
+                            placeholder="อย่างน้อย 8 ตัวอักษร" autocomplete="new-password">
+                    </div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="mb-5">
+                    <label class="block text-sm text-gray-300 font-medium mb-2"
+                        for="register-confirm-password">ยืนยันรหัสผ่าน</label>
+                    <div class="input-wrapper relative">
+                        <i
+                            class="input-icon fa-solid fa-shield-halved absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm transition-colors duration-200"></i>
+                        <input
+                            class="form-input w-full pl-11 pr-4 py-3 bg-[#0a0812]/80 border border-[#d261ff]/25 rounded-xl text-white text-[0.9rem] transition-all duration-200 placeholder-gray-600"
+                            style="font-family:inherit;" type="password" id="register-confirm-password" required
+                            placeholder="กรอกรหัสผ่านอีกครั้ง" autocomplete="new-password">
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-register" class="w-full mt-2 py-3.5
+                           bg-gradient-to-r from-[#d261ff] to-[#8b3dff]
+                           text-white font-bold text-base rounded-[0.875rem]
+                           shadow-[0_4px_20px_rgba(210,97,255,0.4)]
+                           hover:opacity-90 hover:-translate-y-px hover:shadow-[0_8px_25px_rgba(210,97,255,0.5)]
+                           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0
+                           transition-all duration-200 cursor-pointer"
+                    style="font-family:inherit;letter-spacing:0.02em;">
+                    <i class="fa-solid fa-user-plus mr-1.5"></i>
+                    สมัครสมาชิก
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="flex items-center gap-3 my-6">
+                <div class="flex-1 h-px bg-white/[0.08]"></div>
+                <span class="text-[0.8rem] text-gray-600 whitespace-nowrap">หรือ</span>
+                <div class="flex-1 h-px bg-white/[0.08]"></div>
+            </div>
+
+            <p class="text-center text-sm text-gray-500 m-0">
+                มีบัญชีอยู่แล้วใช่ไหม?
+                <a href="#" onclick="switchTab('login'); return false;"
+                    class="text-[#c58cfa] no-underline font-semibold ml-1 hover:opacity-70 transition-opacity">
+                    เข้าสู่ระบบ
+                </a>
+            </p>
+        </div>
+
+        <!-- ========== FORGOT VIEW ========== -->
+        <div id="view-forgot" class="view hidden">
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 bg-[#d261ff]/15 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-key text-[#d261ff] text-2xl"></i>
+                </div>
+                <h2 class="text-white text-xl font-bold mb-1">ลืมรหัสผ่าน</h2>
+                <p class="text-gray-500 text-sm m-0">ฟีเจอร์นี้กำลังพัฒนา กรุณาติดต่อผู้ดูแลระบบ</p>
+            </div>
+
+            <a href="#" onclick="switchTab('login'); return false;" class="flex items-center justify-center gap-2 w-full mt-4 py-3.5
+                       bg-gradient-to-r from-[#d261ff] to-[#8b3dff]
+                       text-white font-bold text-base rounded-[0.875rem]
+                       shadow-[0_4px_20px_rgba(210,97,255,0.4)]
+                       hover:opacity-90 hover:-translate-y-px
+                       active:scale-[0.98] transition-all duration-200 no-underline">
+                <i class="fa-solid fa-arrow-left"></i>
+                กลับหน้าเข้าสู่ระบบ
+            </a>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="mt-7 pt-5 border-t border-white/[0.07]">
+            <a href="/Home"
+                class="flex items-center justify-center gap-2 text-gray-500 no-underline text-sm hover:text-[#c58cfa] transition-colors duration-200">
+                <i class="fa-solid fa-house"></i>
+                กลับหน้าหลัก Mutalu
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        // ========== SweetAlert2 Mutalu Theme ==========
+        const _swalClass = `
+            .mutalu-swal-popup { background:#14121e!important; border:1px solid rgba(210,97,255,.4)!important; border-radius:1.25rem!important; box-shadow:0 0 35px rgba(210,97,255,.3)!important; color:#fff!important; font-family:inherit!important; }
+            .mutalu-swal-title { color:#fff!important; font-weight:700!important; font-size:1.25rem!important; }
+            .mutalu-swal-html { color:#d1bbf0!important; font-size:.95rem!important; }
+            .mutalu-swal-confirm-btn { background:linear-gradient(135deg,#d261ff,#8b3dff)!important; border:none!important; border-radius:.75rem!important; padding:.65rem 1.8rem!important; font-weight:600!important; color:#fff!important; box-shadow:0 4px 15px rgba(210,97,255,.4)!important; cursor:pointer!important; }
+            .mutalu-toast-popup { background:#14121e!important; border:1px solid rgba(210,97,255,.5)!important; border-radius:1rem!important; box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 20px rgba(210,97,255,.3)!important; color:#fff!important; }
+            .mutalu-toast-popup .swal2-title { color:#fff!important; font-size:.95rem!important; }
+            .mutalu-toast-popup .swal2-html-container { color:#c58cfa!important; font-size:.85rem!important; }
+            .swal2-timer-progress-bar { background:#d261ff!important; }
+        `;
+        const _st = document.createElement('style'); _st.innerHTML = _swalClass; document.head.appendChild(_st);
+
+        function notifyAlert({ icon = 'info', title, text = '' }) {
+            return Swal.fire({ icon, title, text, customClass: { popup: 'mutalu-swal-popup', title: 'mutalu-swal-title', htmlContainer: 'mutalu-swal-html', confirmButton: 'mutalu-swal-confirm-btn' }, confirmButtonText: 'ตกลง', buttonsStyling: false });
+        }
+        function notifyToast({ icon = 'success', title, text = '' }) {
+            return Swal.mixin({ toast: true, position: 'top-end', showConfirmButton: false, timer: 2500, timerProgressBar: true, customClass: { popup: 'mutalu-toast-popup' }, didOpen: t => { t.addEventListener('mouseenter', Swal.stopTimer); t.addEventListener('mouseleave', Swal.resumeTimer); } }).fire({ icon, title, text });
+        }
+        window.notifyAlert = notifyAlert;
+        window.notifyToast = notifyToast;
+
+        // ========== Tab switcher ==========
+        function switchTab(tab) {
+            const views = ['login', 'register', 'forgot'];
+            views.forEach(v => {
+                document.getElementById('view-' + v)?.classList.add('hidden');
+                document.getElementById('tab-' + v)?.classList.remove('active');
+            });
+            document.getElementById('view-' + tab)?.classList.remove('hidden');
+            if (tab !== 'forgot') document.getElementById('tab-' + tab)?.classList.add('active');
+        }
+
+        // ========== ฟังก์ชัน Login สำหรับหน้านี้ ==========
+        async function handleLoginPage(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            const btn = document.getElementById('btn-login');
+
+            if (!email || !password) {
+                window.notifyToast?.({ icon: 'warning', title: 'กรุณากรอกอีเมลและรหัสผ่าน' });
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span>กำลังเข้าสู่ระบบ...';
+
+            try {
+                const res = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    await Swal.fire({
+                        icon: 'success',
+                        title: 'เข้าสู่ระบบสำเร็จ!',
+                        text: `ยินดีต้อนรับ ${data.user.name || data.user.email}`,
+                        timer: 1500,
+                        showConfirmButton: false,
+                        customClass: {
+                            popup: 'mutalu-swal-popup',
+                            title: 'mutalu-swal-title',
+                            htmlContainer: 'mutalu-swal-html'
+                        }
+                    });
+                    window.location.href = '/Home';
+                } else {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-right-to-bracket mr-1.5"></i>เข้าสู่ระบบ';
+                    window.notifyAlert?.({ icon: 'error', title: 'เข้าสู่ระบบไม่สำเร็จ', text: data.message || 'อีเมลหรือรหัสผ่านไม่ถูกต้อง' });
+                }
+            } catch (err) {
+                console.error(err);
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-right-to-bracket mr-1.5"></i>เข้าสู่ระบบ';
+                window.notifyToast?.({ icon: 'error', title: 'ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้' });
+            }
+        }
+
+        // ========== ฟังก์ชัน Register สำหรับหน้านี้ ==========
+        async function handleRegisterPage(e) {
+            e.preventDefault();
+            const email = document.getElementById('register-email').value.trim();
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            const btn = document.getElementById('btn-register');
+
+            if (!email || !password || !confirmPassword) {
+                window.notifyToast?.({ icon: 'warning', title: 'กรุณากรอกข้อมูลให้ครบทุกช่อง' });
+                return;
+            }
+            if (password !== confirmPassword) {
+                window.notifyToast?.({ icon: 'error', title: 'รหัสผ่านและยืนยันรหัสผ่านไม่ตรงกัน' });
+                return;
+            }
+            if (password.length < 8) {
+                window.notifyToast?.({ icon: 'warning', title: 'รหัสผ่านต้องมีความยาวไม่ต่ำกว่า 8 ตัวอักษร' });
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span>กำลังสมัครสมาชิก...';
+
+            try {
+                const res = await fetch('/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password, comfirmPassword: confirmPassword })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    await Swal.fire({
+                        icon: 'success',
+                        title: 'สมัครสมาชิกสำเร็จ!',
+                        text: 'กรุณาเข้าสู่ระบบเพื่อใช้งาน Mutalu',
+                        confirmButtonText: 'เข้าสู่ระบบ',
+                        customClass: {
+                            popup: 'mutalu-swal-popup',
+                            title: 'mutalu-swal-title',
+                            htmlContainer: 'mutalu-swal-html',
+                            confirmButton: 'mutalu-swal-confirm-btn'
+                        },
+                        buttonsStyling: false
+                    });
+                    document.getElementById('login-email').value = email;
+                    switchTab('login');
+                } else {
+                    window.notifyAlert?.({ icon: 'error', title: 'สมัครสมาชิกไม่สำเร็จ', text: data.message || 'เกิดข้อผิดพลาด' });
+                }
+            } catch (err) {
+                console.error(err);
+                window.notifyToast?.({ icon: 'error', title: 'ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้' });
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-user-plus mr-1.5"></i>สมัครสมาชิก';
+            }
+        }
+
+        // ========== ตรวจสอบว่าล็อกอินอยู่แล้วหรือเปล่า ==========
+        fetch('/api/me')
+            .then(r => r.json())
+            .then(d => { if (d.isLoggedIn) window.location.href = '/Home'; })
+            .catch(() => { });
+
+        // ========== อ่าน query string เช่น /login?tab=register ==========
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('tab') === 'register') switchTab('register');
+    </script>
+</body>
+
+</html>

@@ -1,6 +1,6 @@
 <header class="sticky top-0 z-50 glass-header">
     <div class="logo">
-        <a href="./Home.html" class="flex items-center no-underline">
+        <a href="/Home" class="flex items-center no-underline">
             <img src="./img/Mutalu.png" alt="Mutalu Logo" width="45" height="45"
                 class="w-[45px] h-[45px] object-contain">
             <span class="ml-2.5 text-2xl sm:text-3xl font-bold text-white font-['Chonburi']">Mutalu</span>
@@ -10,9 +10,51 @@
         <i class="fa-solid fa-bars"></i>
     </button>
     <nav class="nav-menu" id="nav-menu">
-        <a href="Home.html">หน้าแรก</a>
-        <a href="Tarot.html">ดูไพ่ทาโร่</a>
-        <a href="Siemsee.html">สุ่มเซียมซี</a>
-        <a href="Birthday.html">ดูดวงวันเกิด</a>
+        <a href="/Home">หน้าแรก</a>
+        <a href="/Tarot">ดูไพ่ทาโร่</a>
+        <a href="/Siemsee">สุ่มเซียมซี</a>
+        <a href="/Birthday">ดูดวงวันเกิด</a>
+        <!-- ปุ่ม Auth สำหรับมือถือ (เมนู) -->
+        <div id="mobile-auth-area" class="header-auth-mobile mt-2">
+            <a href="/login" id="open-login-btn-mobile"
+                class="header-auth-mobile inline-block border border-purple-700 bg-purple-700 
+                text-white px-6 py-2 rounded-xl font-bold hover:text-purple-500 
+                hover:bg-white transition-all shadow-[0_0_15px_rgba(210,97,255,0.4)] text-center no-underline">
+                Login
+            </a>
+        </div>
     </nav>
+
+    <!-- ปุ่ม Auth หน้าจอคอมพิวเตอร์ -->
+    <div class="header-auth-desktop flex gap-2" id="desktop-auth-area">
+        <a href="/login" id="open-login-btn"
+            class="border border-purple-700 bg-purple-700 text-white px-5 py-2 rounded-xl 
+            font-bold hover:text-purple-500 hover:bg-white transition-all no-underline">
+            Login
+        </a>
+    </div>
 </header>
+
+<style>
+    @media (max-width: 900px) {
+        .header-auth-desktop {
+            display: none !important;
+        }
+
+        .header-auth-mobile {
+            display: inline-block !important;
+        }
+    }
+
+    @media (min-width: 901px) {
+        .header-auth-mobile {
+            display: none !important;
+        }
+    }
+</style>
+
+<!-- โหลด SweetAlert2 และ auth.js อัตโนมัติเมื่อ Header ถูกใส่ลงในหน้าเว็บ -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<img src="data:image/svg+xml;utf8,<svg></svg>"
+    onload="if(!window.authScriptLoaded){window.authScriptLoaded=true; const s=document.createElement('script'); s.src='./head-foot/auth.js'; document.head.appendChild(s);}"
+    style="display:none;" />

@@ -19,22 +19,6 @@
 
     <div id="header-container"></div>
 
-    <!-- Page Loader Overlay -->
-    <div id="page-loader"
-        class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0F0E17] transition-opacity duration-500 pointer-events-none opacity-0">
-        <!-- ไอคอนลูกแก้ว / วงแหวนเวทย์หมุน -->
-        <div class="relative w-20 h-20 flex items-center justify-center">
-            <div
-                class="absolute inset-0 rounded-full border-4 border-t-[#d261ff] border-r-transparent border-b-[#752e84] border-l-transparent animate-spin">
-            </div>
-            <i
-                class="fa-solid fa-wand-magic-sparkles text-2xl text-[#d261ff] drop-shadow-[0_0_10px_#d261ff] animate-pulse"></i>
-        </div>
-        <p class="mt-4 text-[#d261ff] font-['Chonburi'] tracking-widest text-lg animate-pulse">กำลังเชื่อมต่อโชคชะตา...
-        </p>
-    </div>
-
-
     <div class="main-content w-full max-w-[1000px] mx-auto px-4 py-8 pb-14 flex flex-col gap-6">
 
         <div
@@ -52,7 +36,7 @@
 
         <!-- Back Button -->
         <div class="flex justify-center mt-6">
-            <a href="Tarot.html"
+            <a href="/Tarot"
                 class="px-8 py-3.5 bg-[#752e84] text-[#ffc800] border-2 border-[#d261ff] rounded-2xl text-base sm:text-lg font-bold shadow-[0_0_20px_rgba(210,97,255,0.5)] hover:bg-[#8e36a0] hover:scale-105 active:scale-95 transition-all no-underline flex items-center gap-2">
                 <i class="fa-solid fa-rotate-right"></i> สุ่มทำนายอีกครั้ง
             </a>
@@ -68,6 +52,16 @@
             .then(res => res.text())
             .then(data => {
                 document.getElementById('header-container').innerHTML = data;
+                // โหลด auth.js และเรียก checkAuthStatus หลัง header inject
+                if (!window.authScriptLoaded) {
+                    window.authScriptLoaded = true;
+                    const authScript = document.createElement('script');
+                    authScript.src = './head-foot/auth.js';
+                    authScript.onload = () => { if (window.checkAuthStatus) window.checkAuthStatus(); };
+                    document.head.appendChild(authScript);
+                } else if (window.checkAuthStatus) {
+                    window.checkAuthStatus();
+                }
             });
         // โหลด Footer
         fetch('./head-foot/footer.html')
@@ -176,45 +170,25 @@
 
                     container.appendChild(cardBox);
                 });
+
+                // บันทึกประวัติไพ่ทาโร่ลงเซิร์ฟเวอร์อัตโนมัติหากผู้ใช้ล็อกอินอยู่
+                if (!window.historySavedTarot) {
+                    window.historySavedTarot = true;
+                    const cardNames = selected.map(id => (tarotMap[id] ? (tarotMap[id].nameEn || tarotMap[id].nameTh) : `Card ${id}`));
+                    const summary = selected.map(id => (tarotMap[id] ? `${tarotMap[id].nameTh}: ${tarotMap[id].description}` : '')).join(' | ');
+                    fetch('/api/history', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            category: 'tarot',
+                            selectedItems: cardNames,
+                            prediction: summary
+                        })
+                    }).catch(() => {});
+                }
             })
             .catch(err => console.error("Error loading tarotData.json:", err));
 
-        document.addEventListener("DOMContentLoaded", () => {
-            const loader = document.getElementById('page-loader');
-
-            // 1. เมื่อเข้าหน้าเว็บ ให้ซ่อน Loader ออกไปอย่างนุ่มนวล
-            if (loader) {
-                loader.classList.remove('opacity-100', 'pointer-events-auto');
-                loader.classList.add('opacity-0', 'pointer-events-none');
-            }
-
-            // 2. ดักจับการคลิกลิงก์ <a> ทั้งหมดในหน้า เพื่อแสดง Loader ก่อนเปลี่ยนหน้า
-            document.querySelectorAll('a').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    const targetUrl = this.getAttribute('href');
-
-                    // ตรวจสอบว่าเป็นลิงก์ภายในเว็บ (ไม่ใช่ #, javascript:, หรือเปิดแท็บใหม่)
-                    if (targetUrl &&
-                        !targetUrl.startsWith('#') &&
-                        !targetUrl.startsWith('javascript:') &&
-                        this.getAttribute('target') !== '_blank') {
-
-                        e.preventDefault(); // หยุดการเปลี่ยนหน้าทันทีชั่วคราว
-
-                        // แสดงหน้า Loading ขึ้นมา
-                        if (loader) {
-                            loader.classList.remove('opacity-0', 'pointer-events-none');
-                            loader.classList.add('opacity-100', 'pointer-events-auto');
-                        }
-
-                        // หน่วงเวลา 400ms เพื่อให้ผู้ใช้เห็นเอฟเฟกต์การโหลด แล้วจึงเปลี่ยนหน้าจริง
-                        setTimeout(() => {
-                            window.location.href = targetUrl;
-                        }, 400);
-                    }
-                });
-            });
-        });
 
     </script>
 </body>

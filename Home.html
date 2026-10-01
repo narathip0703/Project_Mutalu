@@ -40,7 +40,7 @@
         <div class="container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-center items-center 
             justify-items-center mx-auto gap-6 p-3 sm:p-5 w-[92%] max-w-[1200px] my-5">
 
-            <a href="Tarot.html" class="box-link no-underline text-inherit block w-full max-w-[320px]">
+            <a href="/Tarot" class="box-link no-underline text-inherit block w-full max-w-[320px]">
                 <div class="box1 text-center glass-panel p-6 sm:p-[30px_18px] rounded-2xl text-white transition-all 
                     duration-300 ease-out w-full min-h-[220px] cursor-pointer hover:-translate-y-2.5 
                     hover:shadow-[0_15px_30px_rgba(210,97,255,0.4)] hover:border-[#d261ff]/80">
@@ -62,7 +62,7 @@
                 </div>
             </a>
 
-            <a href="Siemsee.html" class="box-link no-underline text-inherit block w-full max-w-[320px]">
+            <a href="/Siemsee" class="box-link no-underline text-inherit block w-full max-w-[320px]">
                 <div
                     class="box2 text-center glass-panel p-6 sm:p-[30px_18px] rounded-2xl text-white transition-all duration-300 ease-out w-full min-h-[220px] cursor-pointer hover:-translate-y-2.5 hover:shadow-[0_15px_30px_rgba(210,97,255,0.4)] hover:border-[#d261ff]/80">
                     <svg class="box-icon w-[65px] h-[65px] mx-auto mb-3.5 text-[#d261ff] drop-shadow-[0_0_15px_rgba(210,97,255,0.8)]"
@@ -84,7 +84,7 @@
                 </div>
             </a>
 
-            <a href="Birthday.html" class="box-link no-underline text-inherit block w-full max-w-[320px]">
+            <a href="/Birthday" class="box-link no-underline text-inherit block w-full max-w-[320px]">
                 <div
                     class="box4 text-center glass-panel p-6 sm:p-[30px_18px] rounded-2xl text-white transition-all duration-300 ease-out w-full min-h-[220px] cursor-pointer hover:-translate-y-2.5 hover:shadow-[0_15px_30px_rgba(210,97,255,0.4)] hover:border-[#d261ff]/80">
                     <i
@@ -111,9 +111,11 @@
             .then(data => {
                 document.getElementById('header-container').innerHTML = data;
                 // ตรวจสอบหน้าปัจจุบันและเพิ่ม class active
-                let currentPage = window.location.pathname.split('/').pop() || 'Home.html';
+                let current = (window.location.pathname.split('/').pop() || 'Home').replace('.html', '').toLowerCase();
+                if (current === '') current = 'home';
                 document.querySelectorAll('.nav-menu a').forEach(link => {
-                    if (link.getAttribute('href') === currentPage) {
+                    let linkPage = (link.getAttribute('href') || '').split('/').pop().replace('.html', '').toLowerCase();
+                    if (linkPage === current) {
                         link.classList.add('active');
                     }
                 });
@@ -132,6 +134,19 @@
                             icon.classList.add('fa-bars');
                         }
                     });
+                }
+                // โหลด auth.js โดยตรงหลัง header inject เสร็จ
+                // แล้วเรียก checkAuthStatus() เพื่ออัปเดตปุ่ม header
+                if (!window.authScriptLoaded) {
+                    window.authScriptLoaded = true;
+                    const authScript = document.createElement('script');
+                    authScript.src = './head-foot/auth.js';
+                    authScript.onload = () => {
+                        if (window.checkAuthStatus) window.checkAuthStatus();
+                    };
+                    document.head.appendChild(authScript);
+                } else if (window.checkAuthStatus) {
+                    window.checkAuthStatus();
                 }
             });
         // โหลด Footer
